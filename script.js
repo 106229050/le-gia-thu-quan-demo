@@ -11,6 +11,7 @@
 
   const CATEGORY_META = {
     "all": { label: "Tất cả đầu sách", chip: "Tất cả" },
+    "dac-ban": { label: "Ấn phẩm Đặc Bản", chip: "Đặc Bản" },
     "van-hoc": { label: "Sách Văn học", chip: "Văn học" },
     "cong-nghe": { label: "Sách Công nghệ", chip: "Công nghệ" },
     "vien-tuong": { label: "Sách Viễn tưởng", chip: "Viễn tưởng" },
@@ -20,7 +21,7 @@
   const PROMO_CODES = {
     LEGIA10: {
       code: "LEGIA10",
-      description: "Giảm 10% giá trị sách",
+      description: "Giảm 10% cho lần mua đầu tiên",
       calcDiscount: (subtotal) => Math.round(subtotal * 0.1)
     },
     SACH20: {
@@ -31,8 +32,8 @@
   };
 
   /**
-   * Kho dữ liệu 16 đầu sách chọn lọc theo 4 thể loại:
-   * Văn học, Công nghệ, Viễn tưởng, Hiện sinh
+   * Kho dữ liệu 44 đầu sách chọn lọc:
+   * 12 cuốn Đặc Bản + 32 cuốn thuộc 4 thể loại (Văn học, Công nghệ, Viễn tưởng, Hiện sinh)
    */
   const BOOKS = [
     // --- VĂN HỌC ---
@@ -265,6 +266,408 @@
       cover: "https://covers.openlibrary.org/b/isbn/9780679733737-L.jpg",
       fallbackCover: "https://covers.openlibrary.org/b/isbn/0679733736-L.jpg",
       description: "Tiểu luận triết học sâu sắc đặt câu hỏi về ý nghĩa cuộc sống và tinh thần phản kháng trước sự phi lý."
+    },
+
+    // --- ĐẶC BẢN (12 CUỐN ẤN BẢN ĐẶC BIỆT / SƯU TẦM) ---
+    {
+      id: "db-01",
+      title: "Hoàng Tử Bé (Đặc Bản Bìa Cứng)",
+      author: "Antoine de Saint-Exupéry",
+      category: "dac-ban",
+      price: 220000,
+      pages: 136,
+      year: 2025,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 17,
+      cover: "https://covers.openlibrary.org/b/isbn/9782070116270-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/2070116271-L.jpg",
+      description: "Ấn bản bìa cứng gáy vải in màu toàn bộ tranh thủy mặc nguyên tác của Saint-Exupéry, kèm hộp đựng sưu tầm."
+    },
+    {
+      id: "db-02",
+      title: "Nhà Giả Kim (Ấn Bản Kỷ Niệm)",
+      author: "Paulo Coelho",
+      category: "dac-ban",
+      price: 249000,
+      pages: 240,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 18,
+      cover: "https://covers.openlibrary.org/b/isbn/9780062390622-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+      description: "Phiên bản kỷ niệm bìa cứng ép nhũ vàng sang trọng kể về hành trình theo đuổi vận mệnh của chàng chăn cừu Santiago."
+    },
+    {
+      id: "db-03",
+      title: "Chúa Tể Những Chiếc Nhẫn (Tuyển Tập)",
+      author: "J.R.R. Tolkien",
+      category: "dac-ban",
+      price: 680000,
+      pages: 1216,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 19,
+      cover: "https://covers.openlibrary.org/b/isbn/9780395974681-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780061917806-L.jpg",
+      description: "Bộ đại sử thi Trung Địa gộp trọn 3 phần trong ấn bản đặc biệt kèm bản đồ gấp khổ lớn và minh họa cổ điển."
+    },
+    {
+      id: "db-04",
+      title: "Bắt Trẻ Đồng Xanh (Ấn Bản Sưu Tầm)",
+      author: "J.D. Salinger",
+      category: "dac-ban",
+      price: 195000,
+      pages: 278,
+      year: 2024,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 20,
+      cover: "https://covers.openlibrary.org/b/isbn/9780316769174-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0316769177-L.jpg",
+      description: "Ấn bản giới hạn giấy kem Nhật Bản về ba ngày lang thang đầy trăn trở của Holden Caulfield tại New York."
+    },
+    {
+      id: "db-05",
+      title: "Sapiens — Lược Sử Loài Người (Minh Họa)",
+      author: "Yuval Noah Harari",
+      category: "dac-ban",
+      price: 385000,
+      pages: 560,
+      year: 2024,
+      publisher: "NXB Thế Giới",
+      featuredOrder: 21,
+      cover: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780099590088-L.jpg",
+      description: "Ấn bản bìa cứng khổ lớn tổng hợp lịch sử tiến hóa, nông nghiệp và khoa học của nhân loại qua 70.000 năm."
+    },
+    {
+      id: "db-06",
+      title: "Dế Mèn Phiêu Lưu Ký (Đặc Bản Tranh Màu)",
+      author: "Tô Hoài",
+      category: "dac-ban",
+      price: 260000,
+      pages: 192,
+      year: 2024,
+      publisher: "NXB Kim Đồng",
+      featuredOrder: 22,
+      cover: "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%ACa_D%E1%BA%BF_M%C3%A8n_Phi%C3%AAu_L%C6%B0u_K%C3%BD_c%E1%BB%A7a_NXB_T%C3%A2n_D%C3%A2n.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780472068043-L.jpg",
+      description: "Phiên bản đặc biệt tôn vinh kiệt tác văn học thiếu nhi Việt Nam, tái hiện trọn vẹn hành trình trưởng thành của Dế Mèn."
+    },
+    {
+      id: "db-07",
+      title: "Truyện Kiều (Ấn Bản Song Ngữ Bìa Cứng)",
+      author: "Nguyễn Du",
+      category: "dac-ban",
+      price: 320000,
+      pages: 368,
+      year: 2023,
+      publisher: "NXB Văn Học",
+      featuredOrder: 23,
+      cover: "https://covers.openlibrary.org/b/isbn/9780300040517-L.jpg",
+      fallbackCover: "https://commons.wikimedia.org/wiki/Special:FilePath/ThuykieuTruyen.jpg",
+      description: "Ấn bản kỷ niệm Đoạn Trường Tân Thanh với phần chú giải điển tích, minh họa cổ phong và phụ lục văn bản quý."
+    },
+    {
+      id: "db-08",
+      title: "Sherlock Holmes Toàn Tập (Bìa Cứng)",
+      author: "Arthur Conan Doyle",
+      category: "dac-ban",
+      price: 495000,
+      pages: 1120,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 24,
+      cover: "https://covers.openlibrary.org/b/isbn/9780140056945-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9781593082031-L.jpg",
+      description: "Tuyển tập đầy đủ 4 tiểu thuyết và 56 truyện ngắn trinh thám kinh điển của thám tử lừng danh phố Baker."
+    },
+    {
+      id: "db-09",
+      title: "Những Người Khốn Khổ (Boxset Đặc Biệt)",
+      author: "Victor Hugo",
+      category: "dac-ban",
+      price: 540000,
+      pages: 1488,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 25,
+      cover: "https://covers.openlibrary.org/b/isbn/9780451525260-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0451525264-L.jpg",
+      description: "Trọn bộ thiên sử thi nhân đạo về Jean Valjean và nước Pháp thế kỷ XIX trong ấn bản bìa cứng có hộp bảo vệ."
+    },
+    {
+      id: "db-10",
+      title: "Tội Ác Và Hình Phạt (Bìa Cứng Cổ Điển)",
+      author: "Fyodor Dostoevsky",
+      category: "dac-ban",
+      price: 310000,
+      pages: 720,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 26,
+      cover: "https://covers.openlibrary.org/b/isbn/0679734503-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+      description: "Ấn bản sưu tầm mạ chữ nổi khắc họa giằng xé tâm lý tột cùng của Raskolnikov giữa lý trí và lương tri."
+    },
+    {
+      id: "db-11",
+      title: "Kiêu Hãnh Và Định Kiến (Hoa Văn Bìa Cứng)",
+      author: "Jane Austen",
+      category: "dac-ban",
+      price: 255000,
+      pages: 432,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 27,
+      cover: "https://covers.openlibrary.org/b/isbn/9781593080204-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780553213102-L.jpg",
+      description: "Phiên bản bìa cứng hoa văn cổ điển Anh quốc về mối tình sâu sắc và dí dỏm giữa Elizabeth Bennet và ngài Darcy."
+    },
+    {
+      id: "db-12",
+      title: "Đại Gia Gatsby (Ấn Bản Art Deco)",
+      author: "F. Scott Fitzgerald",
+      category: "dac-ban",
+      price: 210000,
+      pages: 224,
+      year: 2024,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 28,
+      cover: "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780020198819-L.jpg",
+      description: "Ấn bản nghệ thuật phong cách thập niên 1920 tái hiện giấc mơ Mỹ hoa lệ và bi kịch tình yêu của Jay Gatsby."
+    },
+
+    // --- BỔ SUNG VĂN HỌC (+4 CUỐN) ---
+    {
+      id: "vh-05",
+      title: "Giết Con Chim Nhại",
+      author: "Harper Lee",
+      category: "van-hoc",
+      price: 145000,
+      pages: 416,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 29,
+      cover: "https://covers.openlibrary.org/b/isbn/0060935464-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780061980268-L.jpg",
+      description: "Câu chuyện xúc động về lòng nhân ái, công lý và tuổi thơ qua ánh nhìn trong trẻo của cô bé Scout Finch."
+    },
+    {
+      id: "vh-06",
+      title: "Bố Già",
+      author: "Mario Puzo",
+      category: "van-hoc",
+      price: 175000,
+      pages: 576,
+      year: 2023,
+      publisher: "NXB Văn Học",
+      featuredOrder: 30,
+      cover: "https://covers.openlibrary.org/b/isbn/9780749324681-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0749324686-L.jpg",
+      description: "Tiểu thuyết kinh điển về gia tộc mafia Corleone, danh dự, gia đình và mặt tối quyền lực nước Mỹ."
+    },
+    {
+      id: "vh-07",
+      title: "Ông Già Và Biển Cả",
+      author: "Ernest Hemingway",
+      category: "van-hoc",
+      price: 78000,
+      pages: 144,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 31,
+      cover: "https://covers.openlibrary.org/b/isbn/9780099908401-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780743237307-L.jpg",
+      description: "Khúc tráng ca bất hủ về nghị lực phi thường của lão ngư Santiago giữa đại dương bao la."
+    },
+    {
+      id: "vh-08",
+      title: "Chiến Binh Cầu Vồng",
+      author: "Andrea Hirata",
+      category: "van-hoc",
+      price: 129000,
+      pages: 428,
+      year: 2023,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 32,
+      cover: "https://covers.openlibrary.org/b/isbn/9781742758589-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9789791227841-L.jpg",
+      description: "Hành trình vượt nghèo đầy cảm hứng của mười đứa trẻ tại ngôi trường làng Belitong dưới sự dìu dắt của cô giáo Mus."
+    },
+
+    // --- BỔ SUNG CÔNG NGHỆ (+4 CUỐN) ---
+    {
+      id: "cn-05",
+      title: "Refactoring — Tái Cấu Trúc Mã Nguồn",
+      author: "Martin Fowler",
+      category: "cong-nghe",
+      price: 365000,
+      pages: 448,
+      year: 2024,
+      publisher: "NXB Khoa Học & Kỹ Thuật",
+      featuredOrder: 33,
+      cover: "https://covers.openlibrary.org/b/isbn/9780134757599-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780201485677-L.jpg",
+      description: "Hướng dẫn chi tiết kỹ thuật cải thiện cấu trúc bên trong của phần mềm mà không làm thay đổi hành vi bên ngoài."
+    },
+    {
+      id: "cn-06",
+      title: "Code Complete — Nghệ Thuật Xây Dựng Phần Mềm",
+      author: "Steve McConnell",
+      category: "cong-nghe",
+      price: 420000,
+      pages: 960,
+      year: 2024,
+      publisher: "NXB Thông Tin & Truyền Thông",
+      featuredOrder: 34,
+      cover: "https://covers.openlibrary.org/b/isbn/9780735619678-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0735619670-L.jpg",
+      description: "Bộ bách khoa toàn thư thực hành về thiết kế, xây dựng, gỡ lỗi và tối ưu chất lượng mã nguồn."
+    },
+    {
+      id: "cn-07",
+      title: "Design Patterns — Các Mẫu Thiết Kế",
+      author: "Erich Gamma & Gang of Four",
+      category: "cong-nghe",
+      price: 330000,
+      pages: 416,
+      year: 2023,
+      publisher: "NXB Bách Khoa",
+      featuredOrder: 35,
+      cover: "https://covers.openlibrary.org/b/isbn/9780201633610-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0201633612-L.jpg",
+      description: "23 mẫu thiết kế hướng đối tượng kinh điển giúp giải quyết các bài toán kiến trúc phần mềm lặp lại."
+    },
+    {
+      id: "cn-08",
+      title: "Tháng-Người Huyền Thoại",
+      author: "Frederick P. Brooks Jr.",
+      category: "cong-nghe",
+      price: 215000,
+      pages: 336,
+      year: 2023,
+      publisher: "NXB Dân Trí",
+      featuredOrder: 36,
+      cover: "https://covers.openlibrary.org/b/isbn/9780201835953-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0201006502-L.jpg",
+      description: "Những bài tiểu luận sâu sắc về quản lý dự án phần mềm và lý do thêm người vào dự án trễ lại khiến nó trễ hơn."
+    },
+
+    // --- BỔ SUNG VIỄN TƯỞNG (+4 CUỐN) ---
+    {
+      id: "vt-05",
+      title: "Foundation — Đế Chế Thiên Hà",
+      author: "Isaac Asimov",
+      category: "vien-tuong",
+      price: 189000,
+      pages: 320,
+      year: 2024,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 37,
+      cover: "https://covers.openlibrary.org/b/isbn/9780345308993-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780553382570-L.jpg",
+      description: "Nhà toán học Hari Seldon dùng Tâm sử học dự đoán sự sụp đổ của Đế chế Thiên Hà và lập nên Tổ chức Foundation."
+    },
+    {
+      id: "vt-06",
+      title: "Neuromancer — Người Mạng",
+      author: "William Gibson",
+      category: "vien-tuong",
+      price: 178000,
+      pages: 304,
+      year: 2023,
+      publisher: "NXB Trẻ",
+      featuredOrder: 38,
+      cover: "https://covers.openlibrary.org/b/isbn/9780441569595-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/0441012035-L.jpg",
+      description: "Tác phẩm đặt nền móng cho dòng Cyberpunk về hacker Case dấn thân vào phi vụ xâm nhập trí tuệ nhân tạo."
+    },
+    {
+      id: "vt-07",
+      title: "451 Độ F (Fahrenheit 451)",
+      author: "Ray Bradbury",
+      category: "vien-tuong",
+      price: 135000,
+      pages: 256,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 39,
+      cover: "https://covers.openlibrary.org/b/isbn/9780812415551-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780552092388-L.jpg",
+      description: "Thế giới tương lai nơi sách bị cấm và 'lính cứu hỏa' có nhiệm vụ đốt cháy mọi cuốn sách tìm thấy."
+    },
+    {
+      id: "vt-08",
+      title: "Người Về Từ Sao Hỏa",
+      author: "Andy Weir",
+      category: "vien-tuong",
+      price: 192000,
+      pages: 440,
+      year: 2024,
+      publisher: "NXB Thế Giới",
+      featuredOrder: 40,
+      cover: "https://covers.openlibrary.org/b/isbn/9780804139021-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780553418026-L.jpg",
+      description: "Phi hành gia Mark Watney bị bỏ lại trên Sao Hỏa và cuộc đấu trí khoa học nghẹt thở để sống sót trở về Trái Đất."
+    },
+
+    // --- BỔ SUNG HIỆN SINH (+4 CUỐN) ---
+    {
+      id: "hs-05",
+      title: "Dịch Hạch",
+      author: "Albert Camus",
+      category: "hien-sinh",
+      price: 142000,
+      pages: 336,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 41,
+      cover: "https://covers.openlibrary.org/b/isbn/9780679720218-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780394712581-L.jpg",
+      description: "Câu chuyện về thành phố Oran bị cô lập vì dịch bệnh và tinh thần liên đới của con người trước cái chết."
+    },
+    {
+      id: "hs-06",
+      title: "Hóa Thân",
+      author: "Franz Kafka",
+      category: "hien-sinh",
+      price: 92000,
+      pages: 168,
+      year: 2024,
+      publisher: "NXB Hội Nhà Văn",
+      featuredOrder: 42,
+      cover: "https://covers.openlibrary.org/b/isbn/9780393923209-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780812985146-L.jpg",
+      description: "Một sáng thức dậy, Gregor Samsa thấy mình biến thành loài côn trùng khổng lồ và đối diện sự ghẻ lạnh của chính gia đình."
+    },
+    {
+      id: "hs-07",
+      title: "Siddhartha — Câu Chuyện Dòng Sông",
+      author: "Hermann Hesse",
+      category: "hien-sinh",
+      price: 108000,
+      pages: 204,
+      year: 2024,
+      publisher: "NXB Văn Học",
+      featuredOrder: 43,
+      cover: "https://covers.openlibrary.org/b/isbn/9780553208849-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9780486406534-L.jpg",
+      description: "Hành trình tự vấn và giác ngộ của chàng trai Siddhartha qua trải nghiệm, khổ đau và lắng nghe tiếng nói dòng sông."
+    },
+    {
+      id: "hs-08",
+      title: "Bên Kia Thiện Ác",
+      author: "Friedrich Nietzsche",
+      category: "hien-sinh",
+      price: 165000,
+      pages: 320,
+      year: 2023,
+      publisher: "NXB Tri Thức",
+      featuredOrder: 44,
+      cover: "https://covers.openlibrary.org/b/isbn/9780140449235-L.jpg",
+      fallbackCover: "https://covers.openlibrary.org/b/isbn/9781595400727-L.jpg",
+      description: "Tác phẩm triết học sắc bén chất vấn các giá trị đạo đức truyền thống và đề xuất tinh thần tự do sáng tạo giá trị mới."
     }
   ];
 
@@ -334,6 +737,11 @@
     orderModalBackdrop: document.getElementById("order-modal-backdrop"),
     orderSuccessContent: document.getElementById("order-success-content"),
     closeOrderModal: document.getElementById("close-order-modal"),
+
+    promoNotification: document.getElementById("promo-notification"),
+    claimFirstOrderBtn: document.getElementById("claim-first-order-btn"),
+    dismissPromoNotif: document.getElementById("dismiss-promo-notif"),
+    closePromoNotif: document.getElementById("close-promo-notif"),
 
     toastContainer: document.getElementById("toast-container")
   };
@@ -440,6 +848,7 @@
   function updateCategoryCounts() {
     const counts = {
       "all": BOOKS.length,
+      "dac-ban": 0,
       "van-hoc": 0,
       "cong-nghe": 0,
       "vien-tuong": 0,
@@ -571,10 +980,11 @@
     els.bookGrid.innerHTML = books
       .map((book) => {
         const chipLabel = CATEGORY_META[book.category].chip;
+        const chipClass = book.category === "dac-ban" ? "genre-chip genre-chip-special" : "genre-chip";
         return `
           <article class="book-card" data-book-id="${escapeHtml(book.id)}">
             <div class="book-cover-wrap" data-action="inspect" data-book-id="${escapeHtml(book.id)}" title="Xem chi tiết sách">
-              <span class="genre-chip">${escapeHtml(chipLabel)}</span>
+              <span class="${chipClass}">${escapeHtml(chipLabel)}</span>
               ${renderBookCoverHtml(book)}
             </div>
             <div class="book-body">
@@ -1163,6 +1573,52 @@
     });
 
     els.checkoutForm.addEventListener("submit", handleCheckoutSubmit);
+
+    if (els.claimFirstOrderBtn) {
+      els.claimFirstOrderBtn.addEventListener("click", claimFirstOrderDiscount);
+    }
+    if (els.dismissPromoNotif) {
+      els.dismissPromoNotif.addEventListener("click", dismissPromoNotification);
+    }
+    if (els.closePromoNotif) {
+      els.closePromoNotif.addEventListener("click", dismissPromoNotification);
+    }
+  }
+
+  function dismissPromoNotification() {
+    if (els.promoNotification) {
+      els.promoNotification.hidden = true;
+    }
+    try {
+      sessionStorage.setItem("legia_promo_notif_dismissed", "1");
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn sessionStorage
+    }
+  }
+
+  function claimFirstOrderDiscount() {
+    state.appliedPromo = PROMO_CODES.LEGIA10;
+    els.promoInput.value = "LEGIA10";
+    els.promoFeedback.textContent = "Đã áp dụng LEGIA10: Giảm 10% cho lần mua đầu tiên";
+    els.promoFeedback.className = "promo-feedback ok";
+    renderCartUI();
+    dismissPromoNotification();
+    showToast("Đã kích hoạt ưu đãi giảm 10% cho lần mua đầu tiên!");
+  }
+
+  function initPromoNotification() {
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem("legia_promo_notif_dismissed") === "1";
+    } catch {
+      dismissed = false;
+    }
+
+    if (dismissed && els.promoNotification) {
+      els.promoNotification.hidden = true;
+    }
+
+    showToast("Thông báo: Giảm 10% cho lần mua đầu tiên (mã LEGIA10)");
   }
 
   function bindShowcaseImages() {
@@ -1189,6 +1645,7 @@
     renderCartUI();
     bindShowcaseImages();
     bindEvents();
+    initPromoNotification();
   }
 
   init();

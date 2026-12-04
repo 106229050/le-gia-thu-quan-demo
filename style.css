@@ -97,6 +97,27 @@ button {
   margin: 0;
 }
 
+.banner-pill {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--accent-warm);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.top-banner code {
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: #fde68a;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -489,8 +510,36 @@ button {
 
 .category-pills {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 12px;
+}
+
+.cat-pill-special {
+  border-color: #d97706;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+
+.cat-pill-special .cat-title {
+  color: #92400e;
+}
+
+.cat-pill-special.active {
+  background: linear-gradient(145deg, #92400e, #78350f);
+  border-color: #78350f;
+}
+
+.cat-pill-special.active .cat-title {
+  color: #ffffff;
+}
+
+.nav-link-special {
+  color: var(--accent-warm);
+  font-weight: 700;
+}
+
+.nav-link-special.active {
+  background-color: var(--accent-warm);
+  color: #ffffff;
 }
 
 .cat-pill {
@@ -686,6 +735,16 @@ button {
 
 .cover-hien-sinh {
   background: linear-gradient(150deg, #273b36, #131c1a);
+}
+
+.cover-dac-ban {
+  background: linear-gradient(150deg, #854d0e, #451a03);
+}
+
+.genre-chip-special {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
 }
 
 .cover-badge {
@@ -1503,6 +1562,75 @@ button {
   gap: 12px;
 }
 
+/* ---------- First-Purchase Promo Notification ---------- */
+.promo-notification {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 85;
+  width: min(370px, calc(100% - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 38px 16px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid #f59e0b;
+  border-left: 5px solid var(--accent-warm);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.3s ease forwards;
+}
+
+.promo-notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-warm-soft);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.promo-notif-title {
+  margin: 0 0 3px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text-primary);
+}
+
+.promo-notif-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.promo-notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.promo-notif-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.promo-notif-close:hover {
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+}
+
 /* ---------- Toast Notifications ---------- */
 .toast-container {
   position: fixed;
@@ -1540,6 +1668,10 @@ button {
 @media (max-width: 1024px) {
   .main-nav {
     display: none;
+  }
+
+  .category-pills {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .book-grid {

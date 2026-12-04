@@ -12,8 +12,11 @@
 </head>
 <body>
   <!-- Thanh thông báo ưu đãi -->
-  <div class="top-banner" role="region" aria-label="Thông báo giao hàng">
-    <p>Miễn phí vận chuyển toàn quốc cho đơn hàng từ <strong>300.000 ₫</strong> &bull; Đóng gói chống sốc &amp; kèm bookmark thủ công</p>
+  <div class="top-banner" role="region" aria-label="Thông báo ưu đãi và giao hàng">
+    <p>
+      <span class="banner-pill">Thông báo</span>
+      <strong>Giảm 10% cho lần mua đầu tiên</strong> (Mã: <code>LEGIA10</code>) &bull; Miễn phí vận chuyển cho đơn từ <strong>300.000 ₫</strong>
+    </p>
   </div>
 
   <!-- Header & Điều hướng -->
@@ -34,6 +37,7 @@
 
       <nav class="main-nav" aria-label="Danh mục thể loại">
         <button type="button" class="nav-link active" data-category="all">Tất cả</button>
+        <button type="button" class="nav-link nav-link-special" data-category="dac-ban">Đặc Bản</button>
         <button type="button" class="nav-link" data-category="van-hoc">Văn học</button>
         <button type="button" class="nav-link" data-category="cong-nghe">Công nghệ</button>
         <button type="button" class="nav-link" data-category="vien-tuong">Viễn tưởng</button>
@@ -90,12 +94,12 @@
           </div>
           <dl class="hero-stats">
             <div>
-              <dt>Thể loại cốt lõi</dt>
-              <dd>04 dòng sách</dd>
+              <dt>Danh mục sách</dt>
+              <dd>04 thể loại &amp; Đặc Bản</dd>
             </div>
             <div>
               <dt>Ấn phẩm chọn lọc</dt>
-              <dd>16+ đầu sách</dd>
+              <dd>44+ đầu sách</dd>
             </div>
             <div>
               <dt>Giao hàng</dt>
@@ -155,23 +159,27 @@
         <div class="category-pills" id="category-filters" role="tablist" aria-label="Bộ lọc thể loại sách">
           <button type="button" class="cat-pill active" data-category="all" role="tab" aria-selected="true">
             <span class="cat-title">Tất cả tủ sách</span>
-            <span class="cat-count" data-count="all">16 cuốn</span>
+            <span class="cat-count" data-count="all">44 cuốn</span>
+          </button>
+          <button type="button" class="cat-pill cat-pill-special" data-category="dac-ban" role="tab" aria-selected="false">
+            <span class="cat-title">Đặc Bản</span>
+            <span class="cat-count" data-count="dac-ban">12 cuốn</span>
           </button>
           <button type="button" class="cat-pill" data-category="van-hoc" role="tab" aria-selected="false">
             <span class="cat-title">Văn học</span>
-            <span class="cat-count" data-count="van-hoc">4 cuốn</span>
+            <span class="cat-count" data-count="van-hoc">8 cuốn</span>
           </button>
           <button type="button" class="cat-pill" data-category="cong-nghe" role="tab" aria-selected="false">
             <span class="cat-title">Công nghệ</span>
-            <span class="cat-count" data-count="cong-nghe">4 cuốn</span>
+            <span class="cat-count" data-count="cong-nghe">8 cuốn</span>
           </button>
           <button type="button" class="cat-pill" data-category="vien-tuong" role="tab" aria-selected="false">
             <span class="cat-title">Viễn tưởng</span>
-            <span class="cat-count" data-count="vien-tuong">4 cuốn</span>
+            <span class="cat-count" data-count="vien-tuong">8 cuốn</span>
           </button>
           <button type="button" class="cat-pill" data-category="hien-sinh" role="tab" aria-selected="false">
             <span class="cat-title">Hiện sinh</span>
-            <span class="cat-count" data-count="hien-sinh">4 cuốn</span>
+            <span class="cat-count" data-count="hien-sinh">8 cuốn</span>
           </button>
         </div>
       </div>
@@ -232,7 +240,7 @@
             </div>
 
             <div class="promo-box">
-              <label for="promo-input">Mã ưu đãi (thử: <code>LEGIA10</code> giảm 10%)</label>
+              <label for="promo-input">Mã ưu đãi (lần mua đầu tiên: <code>LEGIA10</code> giảm 10%)</label>
               <div class="promo-row">
                 <input type="text" id="promo-input" placeholder="Nhập mã giảm giá">
                 <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Áp dụng</button>
@@ -374,6 +382,7 @@
         <div>
           <h4>Thể loại</h4>
           <ul>
+            <li><button type="button" class="footer-cat-btn" data-category="dac-ban">Đặc Bản</button></li>
             <li><button type="button" class="footer-cat-btn" data-category="van-hoc">Văn học</button></li>
             <li><button type="button" class="footer-cat-btn" data-category="cong-nghe">Công nghệ</button></li>
             <li><button type="button" class="footer-cat-btn" data-category="vien-tuong">Viễn tưởng</button></li>
@@ -448,6 +457,20 @@
         <!-- Render động bởi script.js -->
       </div>
     </div>
+  </div>
+
+  <!-- Thông báo ưu đãi lần mua đầu tiên -->
+  <div class="promo-notification" id="promo-notification" role="status" aria-live="polite">
+    <div class="promo-notif-icon" aria-hidden="true">&#127873;</div>
+    <div class="promo-notif-body">
+      <p class="promo-notif-title">Giảm 10% cho lần mua đầu tiên</p>
+      <p class="promo-notif-desc">Ưu đãi chào mừng tại Lê Gia Thư Quán. Dùng mã <strong>LEGIA10</strong> khi thanh toán.</p>
+      <div class="promo-notif-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="claim-first-order-btn">Áp dụng giảm 10%</button>
+        <button type="button" class="text-btn" id="dismiss-promo-notif">Để sau</button>
+      </div>
+    </div>
+    <button type="button" class="promo-notif-close" id="close-promo-notif" aria-label="Đóng thông báo">&times;</button>
   </div>
 
   <!-- Toast thông báo -->
