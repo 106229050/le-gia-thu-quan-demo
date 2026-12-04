@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lê Gia Thư Quán — Hiệu Sách Trực Tuyến</title>
+  <meta name="description" content="Lê Gia Thư Quán - Không gian sách chọn lọc về Văn học, Công nghệ, Viễn tưởng và Triết học Hiện sinh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Thanh thông báo ưu đãi -->
+  <div class="top-banner" role="region" aria-label="Thông báo giao hàng">
+    <p>Miễn phí vận chuyển toàn quốc cho đơn hàng từ <strong>300.000 ₫</strong> &bull; Đóng gói chống sốc &amp; kèm bookmark thủ công</p>
+  </div>
+
+  <!-- Header & Điều hướng -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Trang chủ Lê Gia Thư Quán">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 6.5C4 5.12 5.12 4 6.5 4H13.5V23.5C11.5 22.3 8.8 22 6.5 22C5.12 22 4 21.1 4 19.72V6.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M24 6.5C24 5.12 22.88 4 21.5 4H14.5V23.5C16.5 22.3 19.2 22 21.5 22C22.88 22 24 21.1 24 19.72V6.5Z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Lê Gia Thư Quán</span>
+          <span class="brand-sub">Sách chọn lọc &amp; Tri thức</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Danh mục thể loại">
+        <button type="button" class="nav-link active" data-category="all">Tất cả</button>
+        <button type="button" class="nav-link" data-category="van-hoc">Văn học</button>
+        <button type="button" class="nav-link" data-category="cong-nghe">Công nghệ</button>
+        <button type="button" class="nav-link" data-category="vien-tuong">Viễn tưởng</button>
+        <button type="button" class="nav-link" data-category="hien-sinh">Hiện sinh</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Tìm tên sách, tác giả..."
+            aria-label="Tìm kiếm sách theo tên hoặc tác giả"
+          >
+        </div>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          id="open-cart-btn"
+          aria-label="Mở giỏ hàng"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8H18L19.5 20H4.5L6 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 8V6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-label">Giỏ hàng</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Tuyển tập ấn phẩm đặc sắc</span>
+          <h1>Mỗi trang sách mở ra một <em>chân trời mới</em></h1>
+          <p class="hero-desc">
+            Khám phá những tác phẩm kinh điển và đương đại thuộc bốn dòng sách chủ đạo:
+            Văn học tinh tế, Công nghệ khai phóng, Viễn tưởng kỳ vĩ và Triết học Hiện sinh sâu sắc.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Khám phá tủ sách</a>
+            <button type="button" class="btn btn-outline" id="hero-checkout-btn">Xem giỏ hàng</button>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Thể loại cốt lõi</dt>
+              <dd>04 dòng sách</dd>
+            </div>
+            <div>
+              <dt>Ấn phẩm chọn lọc</dt>
+              <dd>16+ đầu sách</dd>
+            </div>
+            <div>
+              <dt>Giao hàng</dt>
+              <dd>Toàn quốc 2–4 ngày</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card card-back">
+            <img
+              class="showcase-img"
+              src="https://covers.openlibrary.org/b/isbn/9780679720201-L.jpg"
+              alt="Bìa sách Người Dưng"
+              loading="eager"
+            >
+            <div class="showcase-fallback">
+              <span class="sc-tag">Hiện sinh</span>
+              <p class="sc-title">Người Dưng</p>
+              <p class="sc-author">Albert Camus</p>
+            </div>
+          </div>
+          <div class="showcase-card card-mid">
+            <img
+              class="showcase-img"
+              src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+              alt="Bìa sách Clean Code"
+              loading="eager"
+            >
+            <div class="showcase-fallback">
+              <span class="sc-tag">Công nghệ</span>
+              <p class="sc-title">Clean Code</p>
+              <p class="sc-author">Robert C. Martin</p>
+            </div>
+          </div>
+          <div class="showcase-card card-front">
+            <img
+              class="showcase-img"
+              src="https://covers.openlibrary.org/b/isbn/0441172717-L.jpg"
+              alt="Bìa sách Xứ Cát (Dune)"
+              loading="eager"
+            >
+            <div class="showcase-fallback">
+              <span class="sc-tag">Viễn tưởng</span>
+              <p class="sc-title">Xứ Cát (Dune)</p>
+              <p class="sc-author">Frank Herbert</p>
+              <span class="sc-price">245.000 ₫</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giới thiệu 4 thể loại -->
+    <section class="categories-band" aria-label="Khám phá theo thể loại">
+      <div class="container">
+        <div class="category-pills" id="category-filters" role="tablist" aria-label="Bộ lọc thể loại sách">
+          <button type="button" class="cat-pill active" data-category="all" role="tab" aria-selected="true">
+            <span class="cat-title">Tất cả tủ sách</span>
+            <span class="cat-count" data-count="all">16 cuốn</span>
+          </button>
+          <button type="button" class="cat-pill" data-category="van-hoc" role="tab" aria-selected="false">
+            <span class="cat-title">Văn học</span>
+            <span class="cat-count" data-count="van-hoc">4 cuốn</span>
+          </button>
+          <button type="button" class="cat-pill" data-category="cong-nghe" role="tab" aria-selected="false">
+            <span class="cat-title">Công nghệ</span>
+            <span class="cat-count" data-count="cong-nghe">4 cuốn</span>
+          </button>
+          <button type="button" class="cat-pill" data-category="vien-tuong" role="tab" aria-selected="false">
+            <span class="cat-title">Viễn tưởng</span>
+            <span class="cat-count" data-count="vien-tuong">4 cuốn</span>
+          </button>
+          <button type="button" class="cat-pill" data-category="hien-sinh" role="tab" aria-selected="false">
+            <span class="cat-title">Hiện sinh</span>
+            <span class="cat-count" data-count="hien-sinh">4 cuốn</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục sách -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 class="section-title" id="catalog-heading">Tất cả đầu sách</h2>
+            <p class="catalog-subtitle" id="catalog-summary">Hiển thị 16 tác phẩm được tuyển chọn</p>
+          </div>
+          <div class="sort-control">
+            <label for="sort-select">Sắp xếp:</label>
+            <select id="sort-select">
+              <option value="featured">Nổi bật nhất</option>
+              <option value="price-asc">Giá: Thấp đến cao</option>
+              <option value="price-desc">Giá: Cao đến thấp</option>
+              <option value="title-asc">Tên sách: A &rarr; Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="book-grid" id="book-grid" aria-live="polite">
+          <!-- Danh sách sách được render động bởi script.js -->
+        </div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <p class="empty-title">Không tìm thấy cuốn sách phù hợp</p>
+          <p class="empty-desc">Hãy thử từ khóa khác hoặc quay lại xem toàn bộ tủ sách.</p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">Xem tất cả sách</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực Thanh toán & Địa chỉ giao hàng trực tiếp trên trang -->
+    <section class="checkout-section" id="checkout-section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="eyebrow">Hoàn tất đơn hàng</span>
+          <h2 class="section-title">Giỏ hàng &amp; Địa chỉ giao hàng</h2>
+          <p class="section-desc">
+            Chọn nhiều tựa sách cùng lúc, điều chỉnh số lượng, kiểm tra tổng tiền và điền thông tin nhận hàng bên dưới.
+          </p>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Cột trái: Tóm tắt giỏ hàng & tính tiền -->
+          <div class="panel order-summary-panel">
+            <div class="panel-header">
+              <h3>Danh sách sách đã chọn</h3>
+              <button type="button" class="text-btn" id="clear-cart-inline">Xóa giỏ hàng</button>
+            </div>
+
+            <div class="inline-cart-list" id="inline-cart-list">
+              <!-- Sản phẩm trong giỏ được render bởi script.js -->
+            </div>
+
+            <div class="promo-box">
+              <label for="promo-input">Mã ưu đãi (thử: <code>LEGIA10</code> giảm 10%)</label>
+              <div class="promo-row">
+                <input type="text" id="promo-input" placeholder="Nhập mã giảm giá">
+                <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Áp dụng</button>
+              </div>
+              <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="totals-breakdown">
+              <div class="total-row">
+                <span>Số lượng sách</span>
+                <span id="summary-total-qty">0 cuốn</span>
+              </div>
+              <div class="total-row">
+                <span>Tạm tính</span>
+                <span id="summary-subtotal">0 ₫</span>
+              </div>
+              <div class="total-row" id="discount-row" hidden>
+                <span>Giảm giá (<span id="discount-code-label"></span>)</span>
+                <span class="discount-value" id="summary-discount">-0 ₫</span>
+              </div>
+              <div class="total-row">
+                <span>Phí vận chuyển</span>
+                <span id="summary-shipping">0 ₫</span>
+              </div>
+              <p class="shipping-hint" id="shipping-hint"></p>
+              <div class="total-row grand-total">
+                <span>Tổng thanh toán</span>
+                <span id="summary-total">0 ₫</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Form nhập địa chỉ giao hàng -->
+          <div class="panel shipping-form-panel">
+            <div class="panel-header">
+              <h3>Thông tin &amp; Địa chỉ giao hàng</h3>
+            </div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-row two-col">
+                <div class="form-group">
+                  <label for="customer-name">Họ và tên người nhận <span class="req">*</span></label>
+                  <input type="text" id="customer-name" name="name" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+                  <span class="field-error" id="error-name"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customer-phone">Số điện thoại <span class="req">*</span></label>
+                  <input type="tel" id="customer-phone" name="phone" placeholder="Ví dụ: 0912 345 678" required>
+                  <span class="field-error" id="error-phone"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-email">Email nhận thông báo đơn hàng</label>
+                <input type="email" id="customer-email" name="email" placeholder="example@email.com">
+                <span class="field-error" id="error-email"></span>
+              </div>
+
+              <div class="form-row two-col">
+                <div class="form-group">
+                  <label for="shipping-city">Tỉnh / Thành phố <span class="req">*</span></label>
+                  <select id="shipping-city" name="city" required>
+                    <option value="">-- Chọn Tỉnh / Thành phố --</option>
+                    <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                    <option value="Hà Nội">Hà Nội</option>
+                    <option value="Đà Nẵng">Đà Nẵng</option>
+                    <option value="Hải Phòng">Hải Phòng</option>
+                    <option value="Cần Thơ">Cần Thơ</option>
+                    <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                    <option value="Khánh Hòa">Khánh Hòa</option>
+                    <option value="Bình Dương">Bình Dương</option>
+                    <option value="Đồng Nai">Đồng Nai</option>
+                    <option value="Tỉnh thành khác">Tỉnh thành khác</option>
+                  </select>
+                  <span class="field-error" id="error-city"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="shipping-district">Quận / Huyện / Thị xã <span class="req">*</span></label>
+                  <input type="text" id="shipping-district" name="district" placeholder="Ví dụ: Quận 1, Cầu Giấy..." required>
+                  <span class="field-error" id="error-district"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="shipping-address">Địa chỉ chi tiết (Số nhà, tên đường, phường/xã) <span class="req">*</span></label>
+                <input type="text" id="shipping-address" name="address" placeholder="Ví dụ: Số 12 Đường Lê Lợi, Phường Bến Nghé" required>
+                <span class="field-error" id="error-address"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="shipping-note">Ghi chú giao hàng (tuỳ chọn)</label>
+                <textarea id="shipping-note" name="note" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <span class="group-label">Phương thức thanh toán</span>
+                <div class="payment-options">
+                  <label class="payment-card">
+                    <input type="radio" name="payment" value="COD" checked>
+                    <span>
+                      <strong>Thanh toán khi nhận hàng (COD)</strong>
+                      <small>Kiểm tra sách trước khi thanh toán tiền mặt</small>
+                    </span>
+                  </label>
+                  <label class="payment-card">
+                    <input type="radio" name="payment" value="BANK">
+                    <span>
+                      <strong>Chuyển khoản ngân hàng / VietQR</strong>
+                      <small>Xác nhận tự động ngay sau khi đặt hàng</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <p class="form-alert" id="form-alert" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submit-order-btn">
+                Xác nhận đặt hàng (<span id="btn-order-total">0 ₫</span>)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Lê Gia Thư Quán</p>
+        <p class="footer-desc">
+          Nơi lưu giữ và lan tỏa văn hóa đọc qua những ấn phẩm Văn học, Công nghệ, Viễn tưởng và Triết học Hiện sinh.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Thể loại</h4>
+          <ul>
+            <li><button type="button" class="footer-cat-btn" data-category="van-hoc">Văn học</button></li>
+            <li><button type="button" class="footer-cat-btn" data-category="cong-nghe">Công nghệ</button></li>
+            <li><button type="button" class="footer-cat-btn" data-category="vien-tuong">Viễn tưởng</button></li>
+            <li><button type="button" class="footer-cat-btn" data-category="hien-sinh">Hiện sinh</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li>Hotline: 1900 6868</li>
+            <li>Email: chamsoc@legiathuquan.vn</li>
+            <li>Số 24 Đường Sách, Quận 1, TP.HCM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Lê Gia Thư Quán. Thiết kế &amp; xây dựng với HTML, CSS và JavaScript thuần.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Drawer Giỏ hàng -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <h2 id="drawer-title">Giỏ hàng của bạn</h2>
+      <button type="button" class="icon-close" id="close-cart-btn" aria-label="Đóng giỏ hàng">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-cart-items">
+      <!-- Render bởi script.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-totals">
+        <div class="total-row">
+          <span>Tạm tính</span>
+          <span id="drawer-subtotal">0 ₫</span>
+        </div>
+        <div class="total-row">
+          <span>Phí vận chuyển dự kiến</span>
+          <span id="drawer-shipping">0 ₫</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Tổng cộng</span>
+          <span id="drawer-total">0 ₫</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">
+        Tiến hành nhập địa chỉ giao hàng
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal Xem chi tiết sách -->
+  <div class="modal-backdrop" id="book-modal-backdrop" hidden>
+    <div class="modal-dialog book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-book-title">
+      <button type="button" class="icon-close modal-close" id="close-book-modal" aria-label="Đóng chi tiết sách">&times;</button>
+      <div class="book-modal-content" id="book-modal-content">
+        <!-- Render động bởi script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Xác nhận đặt hàng thành công -->
+  <div class="modal-backdrop" id="order-modal-backdrop" hidden>
+    <div class="modal-dialog order-modal" role="dialog" aria-modal="true" aria-labelledby="order-success-title">
+      <button type="button" class="icon-close modal-close" id="close-order-modal" aria-label="Đóng thông báo">&times;</button>
+      <div class="order-success-content" id="order-success-content">
+        <!-- Render động bởi script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
