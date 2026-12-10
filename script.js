@@ -6,8 +6,117 @@
   "use strict";
 
   const STORAGE_KEY = "le_gia_thu_quan_cart_v1";
+  const BOOK_REVIEWS_KEY = "le_gia_thu_quan_book_reviews_v1";
+  const SITE_FEEDBACK_KEY = "le_gia_thu_quan_site_feedback_v1";
+  const HELPFUL_VOTES_KEY = "le_gia_thu_quan_helpful_v1";
   const FREE_SHIPPING_THRESHOLD = 300000;
   const STANDARD_SHIPPING_FEE = 30000;
+
+  const STAR_LABELS = {
+    1: "1/5 — Cần cải thiện",
+    2: "2/5 — Chưa ấn tượng",
+    3: "3/5 — Khá ổn",
+    4: "4/5 — Rất hay",
+    5: "5/5 — Xuất sắc"
+  };
+
+  const DEFAULT_BOOK_REVIEWS = [
+    {
+      id: "rev-1",
+      bookId: "db-01",
+      author: "Nguyễn Minh Khuê",
+      rating: 5,
+      comment: "Ấn bản Đặc Bản Hoàng Tử Bé bìa cứng rất chắc tay, tranh màu thủy mặc sắc nét và có hộp đựng giữ sách cực kỳ đẹp.",
+      date: "08/12/2026"
+    },
+    {
+      id: "rev-2",
+      bookId: "cn-01",
+      author: "Phạm Quốc Dũng",
+      rating: 5,
+      comment: "Cuốn Clean Code dịch rõ ý, ví dụ minh họa giữ được tinh thần gốc. Rất hữu ích cho kỹ sư phần mềm muốn chuẩn hóa code.",
+      date: "06/12/2026"
+    },
+    {
+      id: "rev-3",
+      bookId: "vt-01",
+      author: "Trần Hải Đăng",
+      rating: 5,
+      comment: "Xứ Cát (Dune) xây dựng thế giới đồ sộ từ sinh thái đến chính trị. Đọc bản giấy dày dặn cầm rất đã tay.",
+      date: "04/12/2026"
+    },
+    {
+      id: "rev-4",
+      bookId: "vh-01",
+      author: "Lê Thu Hà",
+      rating: 4,
+      comment: "Số Đỏ đọc lại vẫn thấy giọng văn trào phúng bậc thầy. Giấy in mịn, chữ rõ, đóng gói cẩn thận.",
+      date: "02/12/2026"
+    },
+    {
+      id: "rev-5",
+      bookId: "hs-03",
+      author: "Võ Hoàng Nam",
+      rating: 5,
+      comment: "Đi Tìm Lẽ Sống là cuốn sách giúp mình thay đổi góc nhìn khi gặp áp lực công việc. Rất đáng có trên giá sách.",
+      date: "29/11/2026"
+    },
+    {
+      id: "rev-6",
+      bookId: "db-06",
+      author: "Đặng Ngọc Ánh",
+      rating: 4,
+      comment: "Đặc Bản Dế Mèn tranh màu rất sinh động, mình mua làm quà tặng cho cháu mà cả nhà đều thích.",
+      date: "26/11/2026"
+    }
+  ];
+
+  const DEFAULT_SITE_FEEDBACK = [
+    {
+      id: "fb-1",
+      author: "Hoàng Anh Tuấn",
+      topic: "Giỏ hàng & Tính tiền",
+      type: "Trải nghiệm tốt",
+      status: "Đã ghi nhận",
+      statusClass: "status-good",
+      comment: "Phần giỏ hàng trượt và bảng tính tổng tiền ở dưới cập nhật tức thì khi tăng giảm số lượng, rất dễ theo dõi ngưỡng miễn phí vận chuyển 300.000 ₫.",
+      date: "09/12/2026",
+      helpful: 14
+    },
+    {
+      id: "fb-2",
+      author: "Nguyễn Ngọc Lan",
+      topic: "Đề xuất tính năng mới",
+      type: "Đề xuất cải tiến",
+      status: "Đang triển khai",
+      statusClass: "status-review",
+      comment: "Trang web nên thêm nút 'Lưu vào danh sách yêu thích' ở mỗi cuốn sách để khách có thể đánh dấu sách Đặc Bản rồi quay lại mua sau.",
+      date: "07/12/2026",
+      helpful: 19
+    },
+    {
+      id: "fb-3",
+      author: "Bùi Đức Thịnh",
+      topic: "Địa chỉ & Giao hàng",
+      type: "Đề xuất cải tiến",
+      status: "Đã cập nhật",
+      statusClass: "status-done",
+      comment: "Góp ý quy trình vận hành: sau khi xác nhận đặt hàng nên hiển thị tóm tắt đầy đủ địa chỉ nhận và mã đơn để khách chụp lại đối chiếu khi nhận hàng.",
+      date: "05/12/2026",
+      helpful: 11
+    },
+    {
+      id: "fb-4",
+      author: "Phạm Khánh Linh",
+      topic: "Giao diện & Trải nghiệm",
+      type: "Trải nghiệm tốt",
+      status: "Đã ghi nhận",
+      statusClass: "status-good",
+      comment: "Tông màu giấy kem kết hợp xanh thư viện rất dịu mắt khi đọc lâu, các ảnh bìa sách thật nhìn chuyên nghiệp và dễ phân biệt từng thể loại.",
+      date: "03/12/2026",
+      helpful: 9
+    }
+  ];
 
   const CATEGORY_META = {
     "all": { label: "Tất cả đầu sách", chip: "Tất cả" },
@@ -677,11 +786,18 @@
     searchQuery: "",
     sortBy: "featured",
     cart: loadCart(),
-    appliedPromo: null
+    appliedPromo: null,
+    bookReviews: loadStoredList(BOOK_REVIEWS_KEY, DEFAULT_BOOK_REVIEWS),
+    siteFeedback: loadStoredList(SITE_FEEDBACK_KEY, DEFAULT_SITE_FEEDBACK),
+    helpfulVotes: loadHelpfulVotes(),
+    selectedReviewStar: 5,
+    reviewStarFilter: "all",
+    feedbackTopicFilter: "all"
   };
 
   // Tham chiếu DOM
   const els = {
+    specialBookGrid: document.getElementById("special-book-grid"),
     bookGrid: document.getElementById("book-grid"),
     emptyState: document.getElementById("empty-state"),
     catalogHeading: document.getElementById("catalog-heading"),
@@ -729,6 +845,28 @@
     shippingDistrict: document.getElementById("shipping-district"),
     shippingAddress: document.getElementById("shipping-address"),
     shippingNote: document.getElementById("shipping-note"),
+
+    overallRatingAvg: document.getElementById("overall-rating-avg"),
+    overallRatingStars: document.getElementById("overall-rating-stars"),
+    overallRatingCount: document.getElementById("overall-rating-count"),
+    ratingBreakdownBars: document.getElementById("rating-breakdown-bars"),
+    bookReviewForm: document.getElementById("book-review-form"),
+    reviewBookSelect: document.getElementById("review-book-select"),
+    reviewStarPicker: document.getElementById("review-star-picker"),
+    reviewStarLabel: document.getElementById("review-star-label"),
+    reviewAuthor: document.getElementById("review-author"),
+    reviewComment: document.getElementById("review-comment"),
+    reviewFormAlert: document.getElementById("review-form-alert"),
+    reviewStarFilters: document.getElementById("review-star-filters"),
+    bookReviewsList: document.getElementById("book-reviews-list"),
+
+    websiteFeedbackForm: document.getElementById("website-feedback-form"),
+    feedbackAuthor: document.getElementById("feedback-author"),
+    feedbackTopic: document.getElementById("feedback-topic"),
+    feedbackContent: document.getElementById("feedback-content"),
+    feedbackFormAlert: document.getElementById("feedback-form-alert"),
+    feedbackTopicFilters: document.getElementById("feedback-topic-filters"),
+    websiteFeedbackList: document.getElementById("website-feedback-list"),
 
     bookModalBackdrop: document.getElementById("book-modal-backdrop"),
     bookModalContent: document.getElementById("book-modal-content"),
@@ -788,6 +926,66 @@
     } catch {
       return [];
     }
+  }
+
+  function loadStoredList(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback.map((entry) => ({ ...entry }));
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : fallback.map((entry) => ({ ...entry }));
+    } catch {
+      return fallback.map((entry) => ({ ...entry }));
+    }
+  }
+
+  function saveStoredData(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn localStorage
+    }
+  }
+
+  function loadHelpfulVotes() {
+    try {
+      const raw = localStorage.getItem(HELPFUL_VOTES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function formatTodayDate() {
+    const now = new Date();
+    const d = String(now.getDate()).padStart(2, "0");
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const y = now.getFullYear();
+    return `${d}/${m}/${y}`;
+  }
+
+  function getInitials(name) {
+    const parts = String(name).trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "ĐG";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function renderStarsText(rating) {
+    const rounded = Math.max(0, Math.min(5, Math.round(rating)));
+    return "\u2605".repeat(rounded) + "\u2606".repeat(5 - rounded);
+  }
+
+  function getBookRatingStats(bookId) {
+    const reviews = state.bookReviews.filter((rev) => rev.bookId === bookId);
+    if (reviews.length === 0) return { avg: 0, count: 0, reviews };
+    const sum = reviews.reduce((acc, rev) => acc + rev.rating, 0);
+    return {
+      avg: (sum / reviews.length).toFixed(1),
+      count: reviews.length,
+      reviews
+    };
   }
 
   function saveCart() {
@@ -960,6 +1158,53 @@
     });
   }
 
+  function renderBookCardHtml(book) {
+    const chipLabel = CATEGORY_META[book.category].chip;
+    const chipClass = book.category === "dac-ban" ? "genre-chip genre-chip-special" : "genre-chip";
+    const stats = getBookRatingStats(book.id);
+    const ratingHtml = stats.count > 0
+      ? `<div class="book-rating-row" title="Đánh giá trung bình ${stats.avg}/5 sao">
+           <span class="book-rating-stars">${renderStarsText(Number(stats.avg))}</span>
+           <span class="book-rating-score">${stats.avg}</span>
+           <span class="book-rating-count">(${stats.count})</span>
+         </div>`
+      : `<div class="book-rating-row">
+           <span class="book-rating-count">Chưa có đánh giá</span>
+         </div>`;
+
+    return `
+      <article class="book-card" data-book-id="${escapeHtml(book.id)}">
+        <div class="book-cover-wrap" data-action="inspect" data-book-id="${escapeHtml(book.id)}" title="Xem chi tiết sách">
+          <span class="${chipClass}">${escapeHtml(chipLabel)}</span>
+          ${renderBookCoverHtml(book)}
+        </div>
+        <div class="book-body">
+          <h3 class="book-title">
+            <button type="button" class="book-title-btn" data-action="inspect" data-book-id="${escapeHtml(book.id)}">
+              ${escapeHtml(book.title)}
+            </button>
+          </h3>
+          <p class="book-author">${escapeHtml(book.author)}</p>
+          ${ratingHtml}
+          <p class="book-excerpt">${escapeHtml(book.description)}</p>
+          <div class="book-footer">
+            <span class="book-price">${formatVND(book.price)}</span>
+            <button type="button" class="add-cart-btn" data-action="add" data-book-id="${escapeHtml(book.id)}">
+              + Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSpecialSection() {
+    if (!els.specialBookGrid) return;
+    const specialBooks = BOOKS.filter((book) => book.category === "dac-ban");
+    els.specialBookGrid.innerHTML = specialBooks.map(renderBookCardHtml).join("");
+    bindCoverImages(els.specialBookGrid);
+  }
+
   function renderCatalog() {
     const books = getFilteredBooks();
     const meta = CATEGORY_META[state.category] || CATEGORY_META.all;
@@ -977,35 +1222,7 @@
 
     els.emptyState.classList.add("hidden");
 
-    els.bookGrid.innerHTML = books
-      .map((book) => {
-        const chipLabel = CATEGORY_META[book.category].chip;
-        const chipClass = book.category === "dac-ban" ? "genre-chip genre-chip-special" : "genre-chip";
-        return `
-          <article class="book-card" data-book-id="${escapeHtml(book.id)}">
-            <div class="book-cover-wrap" data-action="inspect" data-book-id="${escapeHtml(book.id)}" title="Xem chi tiết sách">
-              <span class="${chipClass}">${escapeHtml(chipLabel)}</span>
-              ${renderBookCoverHtml(book)}
-            </div>
-            <div class="book-body">
-              <h3 class="book-title">
-                <button type="button" class="book-title-btn" data-action="inspect" data-book-id="${escapeHtml(book.id)}">
-                  ${escapeHtml(book.title)}
-                </button>
-              </h3>
-              <p class="book-author">${escapeHtml(book.author)}</p>
-              <p class="book-excerpt">${escapeHtml(book.description)}</p>
-              <div class="book-footer">
-                <span class="book-price">${formatVND(book.price)}</span>
-                <button type="button" class="add-cart-btn" data-action="add" data-book-id="${escapeHtml(book.id)}">
-                  + Thêm vào giỏ
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    els.bookGrid.innerHTML = books.map(renderBookCardHtml).join("");
 
     bindCoverImages(els.bookGrid);
   }
@@ -1167,7 +1384,25 @@
     if (!book) return;
 
     const genreLabel = CATEGORY_META[book.category].chip;
+    const stats = getBookRatingStats(book.id);
     let modalQty = 1;
+
+    const modalReviewsHtml = stats.reviews.length > 0
+      ? stats.reviews
+          .slice(0, 3)
+          .map(
+            (rev) => `
+              <div class="modal-review-item">
+                <div class="modal-review-item-top">
+                  <strong>${escapeHtml(rev.author)}</strong>
+                  <span class="book-rating-stars">${renderStarsText(rev.rating)} (${rev.rating}/5)</span>
+                </div>
+                <p>${escapeHtml(rev.comment)}</p>
+              </div>
+            `
+          )
+          .join("")
+      : `<p class="catalog-subtitle">Chưa có đánh giá nào cho cuốn sách này. Hãy là người đầu tiên nhận xét!</p>`;
 
     els.bookModalContent.innerHTML = `
       <div class="book-modal-grid">
@@ -1176,6 +1411,15 @@
           <span class="eyebrow">${escapeHtml(genreLabel)}</span>
           <h2 id="modal-book-title" class="section-title">${escapeHtml(book.title)}</h2>
           <p class="book-author">Tác giả: <strong>${escapeHtml(book.author)}</strong></p>
+          ${
+            stats.count > 0
+              ? `<div class="book-rating-row">
+                   <span class="book-rating-stars">${renderStarsText(Number(stats.avg))}</span>
+                   <span class="book-rating-score">${stats.avg}/5</span>
+                   <span class="book-rating-count">(${stats.count} đánh giá)</span>
+                 </div>`
+              : ""
+          }
           <p>${escapeHtml(book.description)}</p>
           <div class="modal-meta-list">
             <div><span>Nhà xuất bản</span><strong>${escapeHtml(book.publisher)}</strong></div>
@@ -1195,6 +1439,15 @@
           </div>
         </div>
       </div>
+      <div class="modal-reviews-block">
+        <div class="modal-reviews-head">
+          <h4>Đánh giá từ độc giả</h4>
+          <button type="button" class="btn btn-outline btn-sm" id="modal-write-review-btn">
+            Viết đánh giá 1–5 sao
+          </button>
+        </div>
+        ${modalReviewsHtml}
+      </div>
     `;
 
     const qtyValEl = document.getElementById("modal-qty-val");
@@ -1211,6 +1464,14 @@
     document.getElementById("modal-add-btn").addEventListener("click", () => {
       addToCart(book.id, modalQty);
       closeBookModal();
+    });
+    document.getElementById("modal-write-review-btn").addEventListener("click", () => {
+      closeBookModal();
+      if (els.reviewBookSelect) {
+        els.reviewBookSelect.value = book.id;
+      }
+      document.getElementById("book-reviews-section").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => els.reviewAuthor && els.reviewAuthor.focus(), 350);
     });
 
     bindCoverImages(els.bookModalContent);
@@ -1478,6 +1739,7 @@
 
   function bindEvents() {
     els.navLinks.forEach((btn) => {
+      if (!btn.dataset.category) return;
       btn.addEventListener("click", () => setActiveCategory(btn.dataset.category, true));
     });
 
@@ -1507,8 +1769,8 @@
       setActiveCategory("all", false);
     });
 
-    // Event delegation trên lưới sách
-    els.bookGrid.addEventListener("click", (e) => {
+    // Event delegation trên lưới sách (cả mục Đặc Bản và danh mục chính)
+    const handleBookGridClick = (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) return;
       const { action, bookId } = target.dataset;
@@ -1517,7 +1779,12 @@
       } else if (action === "inspect") {
         openBookModal(bookId);
       }
-    });
+    };
+
+    els.bookGrid.addEventListener("click", handleBookGridClick);
+    if (els.specialBookGrid) {
+      els.specialBookGrid.addEventListener("click", handleBookGridClick);
+    }
 
     // Event delegation cho cả inline cart và drawer cart
     const handleCartClick = (e) => {
@@ -1583,6 +1850,346 @@
     if (els.closePromoNotif) {
       els.closePromoNotif.addEventListener("click", dismissPromoNotification);
     }
+
+    bindCommunityEvents();
+  }
+
+  /* ---------- Đánh giá sách (1-5 sao) & Bình luận góp ý trang web ---------- */
+
+  function populateReviewBookOptions() {
+    if (!els.reviewBookSelect) return;
+    const categoryOrder = ["dac-ban", "van-hoc", "cong-nghe", "vien-tuong", "hien-sinh"];
+
+    els.reviewBookSelect.innerHTML = categoryOrder
+      .map((cat) => {
+        const label = CATEGORY_META[cat].label;
+        const options = BOOKS.filter((b) => b.category === cat)
+          .map(
+            (b) =>
+              `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`
+          )
+          .join("");
+        return `<optgroup label="${escapeHtml(label)}">${options}</optgroup>`;
+      })
+      .join("");
+  }
+
+  function updateStarPickerVisual(hoverStar = 0) {
+    if (!els.reviewStarPicker) return;
+    const activeVal = hoverStar || state.selectedReviewStar;
+    els.reviewStarPicker.querySelectorAll(".star-btn").forEach((btn) => {
+      const val = Number(btn.dataset.star);
+      btn.classList.toggle("active", val <= state.selectedReviewStar);
+      btn.classList.toggle("hovered", hoverStar > 0 && val <= hoverStar);
+    });
+    if (els.reviewStarLabel) {
+      els.reviewStarLabel.textContent = STAR_LABELS[activeVal] || STAR_LABELS[5];
+    }
+  }
+
+  function renderBookReviews() {
+    const total = state.bookReviews.length;
+    const sum = state.bookReviews.reduce((acc, r) => acc + r.rating, 0);
+    const avg = total > 0 ? (sum / total).toFixed(1) : "0.0";
+
+    if (els.overallRatingAvg) els.overallRatingAvg.textContent = avg;
+    if (els.overallRatingStars) els.overallRatingStars.textContent = renderStarsText(Number(avg));
+    if (els.overallRatingCount) els.overallRatingCount.textContent = `${total} đánh giá`;
+
+    if (els.ratingBreakdownBars) {
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      state.bookReviews.forEach((r) => {
+        if (counts[r.rating] !== undefined) counts[r.rating] += 1;
+      });
+
+      els.ratingBreakdownBars.innerHTML = [5, 4, 3, 2, 1]
+        .map((star) => {
+          const pct = total > 0 ? Math.round((counts[star] / total) * 100) : 0;
+          return `
+            <div class="rating-bar-row">
+              <span>${star} &#9733;</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: ${pct}%"></div></div>
+              <span>${counts[star]}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    if (!els.bookReviewsList) return;
+
+    const filtered = state.bookReviews.filter((r) => {
+      if (state.reviewStarFilter === "all") return true;
+      return r.rating === Number(state.reviewStarFilter);
+    });
+
+    if (filtered.length === 0) {
+      els.bookReviewsList.innerHTML = `
+        <div class="cart-empty-box">
+          <p>Chưa có đánh giá nào ở mức ${escapeHtml(state.reviewStarFilter)} sao.</p>
+        </div>
+      `;
+      return;
+    }
+
+    els.bookReviewsList.innerHTML = filtered
+      .map((rev) => {
+        const book = getBookById(rev.bookId);
+        const bookTitle = book ? book.title : "Ấn phẩm Lê Gia Thư Quán";
+        return `
+          <article class="community-card">
+            <div class="community-card-head">
+              <div class="reviewer-meta">
+                <span class="avatar-circle">${escapeHtml(getInitials(rev.author))}</span>
+                <div>
+                  <span class="reviewer-name">${escapeHtml(rev.author)}</span>
+                  <span class="review-date">Đánh giá ngày ${escapeHtml(rev.date)}</span>
+                </div>
+              </div>
+              <span class="book-rating-stars" title="${rev.rating}/5 sao">${renderStarsText(rev.rating)}</span>
+            </div>
+            ${
+              book
+                ? `<button type="button" class="book-ref-btn" data-inspect-book="${escapeHtml(book.id)}">Sách: ${escapeHtml(bookTitle)}</button>`
+                : ""
+            }
+            <p class="community-card-body">${escapeHtml(rev.comment)}</p>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderWebsiteFeedback() {
+    if (!els.websiteFeedbackList) return;
+
+    const filtered = state.siteFeedback.filter((fb) => {
+      if (state.feedbackTopicFilter === "all") return true;
+      return fb.topic === state.feedbackTopicFilter;
+    });
+
+    if (filtered.length === 0) {
+      els.websiteFeedbackList.innerHTML = `
+        <div class="cart-empty-box">
+          <p>Chưa có bình luận nào thuộc chủ đề này.</p>
+        </div>
+      `;
+      return;
+    }
+
+    els.websiteFeedbackList.innerHTML = filtered
+      .map((fb) => {
+        const voted = state.helpfulVotes.includes(fb.id);
+        return `
+          <article class="community-card">
+            <div class="community-card-head">
+              <div class="reviewer-meta">
+                <span class="avatar-circle warm">${escapeHtml(getInitials(fb.author))}</span>
+                <div>
+                  <span class="reviewer-name">${escapeHtml(fb.author)}</span>
+                  <span class="review-date">${escapeHtml(fb.date)} &bull; ${escapeHtml(fb.type)}</span>
+                </div>
+              </div>
+              <span class="status-badge ${escapeHtml(fb.statusClass || "status-review")}">${escapeHtml(fb.status)}</span>
+            </div>
+            <p class="community-card-body">${escapeHtml(fb.comment)}</p>
+            <div class="community-card-foot">
+              <span class="topic-tag">${escapeHtml(fb.topic)}</span>
+              <button
+                type="button"
+                class="helpful-btn ${voted ? "voted" : ""}"
+                data-helpful-id="${escapeHtml(fb.id)}"
+                aria-pressed="${voted ? "true" : "false"}"
+              >
+                &#128077; Hữu ích (${fb.helpful})
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function handleBookReviewSubmit(e) {
+    e.preventDefault();
+    if (els.reviewFormAlert) els.reviewFormAlert.hidden = true;
+
+    const bookId = els.reviewBookSelect ? els.reviewBookSelect.value : "";
+    const author = els.reviewAuthor ? els.reviewAuthor.value.trim() : "";
+    const comment = els.reviewComment ? els.reviewComment.value.trim() : "";
+    const rating = state.selectedReviewStar;
+
+    if (!bookId || author.length < 2 || comment.length < 8) {
+      if (els.reviewFormAlert) {
+        els.reviewFormAlert.textContent = "Vui lòng chọn sách, nhập tên (từ 2 ký tự) và nhận xét tối thiểu 8 ký tự.";
+        els.reviewFormAlert.hidden = false;
+      }
+      return;
+    }
+
+    const newReview = {
+      id: "rev-" + Date.now(),
+      bookId,
+      author,
+      rating,
+      comment,
+      date: formatTodayDate()
+    };
+
+    state.bookReviews.unshift(newReview);
+    saveStoredData(BOOK_REVIEWS_KEY, state.bookReviews);
+
+    els.bookReviewForm.reset();
+    state.selectedReviewStar = 5;
+    updateStarPickerVisual();
+    state.reviewStarFilter = "all";
+    if (els.reviewStarFilters) {
+      els.reviewStarFilters.querySelectorAll(".filter-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.starFilter === "all");
+      });
+    }
+
+    renderBookReviews();
+    renderSpecialSection();
+    renderCatalog();
+    showToast(`Cảm ơn ${author} đã đánh giá ${rating} sao cho sách!`);
+  }
+
+  function handleWebsiteFeedbackSubmit(e) {
+    e.preventDefault();
+    if (els.feedbackFormAlert) els.feedbackFormAlert.hidden = true;
+
+    const author = els.feedbackAuthor ? els.feedbackAuthor.value.trim() : "";
+    const topic = els.feedbackTopic ? els.feedbackTopic.value : "Giao diện & Trải nghiệm";
+    const comment = els.feedbackContent ? els.feedbackContent.value.trim() : "";
+    const type =
+      els.websiteFeedbackForm.querySelector('input[name="feedbackType"]:checked')?.value ||
+      "Đề xuất cải tiến";
+
+    if (author.length < 2 || comment.length < 10) {
+      if (els.feedbackFormAlert) {
+        els.feedbackFormAlert.textContent = "Vui lòng nhập tên (từ 2 ký tự) và nội dung góp ý tối thiểu 10 ký tự.";
+        els.feedbackFormAlert.hidden = false;
+      }
+      return;
+    }
+
+    const statusMap = {
+      "Trải nghiệm tốt": { status: "Đã ghi nhận", statusClass: "status-good" },
+      "Đề xuất cải tiến": { status: "Đang xem xét", statusClass: "status-review" },
+      "Cần khắc phục": { status: "Đang xử lý", statusClass: "status-review" }
+    };
+    const statusInfo = statusMap[type] || statusMap["Đề xuất cải tiến"];
+
+    const newFeedback = {
+      id: "fb-" + Date.now(),
+      author,
+      topic,
+      type,
+      status: statusInfo.status,
+      statusClass: statusInfo.statusClass,
+      comment,
+      date: formatTodayDate(),
+      helpful: 1
+    };
+
+    state.siteFeedback.unshift(newFeedback);
+    saveStoredData(SITE_FEEDBACK_KEY, state.siteFeedback);
+
+    els.websiteFeedbackForm.reset();
+    state.feedbackTopicFilter = "all";
+    if (els.feedbackTopicFilters) {
+      els.feedbackTopicFilters.querySelectorAll(".filter-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.topicFilter === "all");
+      });
+    }
+
+    renderWebsiteFeedback();
+    showToast("Cảm ơn bạn đã gửi góp ý xây dựng Lê Gia Thư Quán!");
+  }
+
+  function bindCommunityEvents() {
+    if (els.reviewStarPicker) {
+      els.reviewStarPicker.addEventListener("click", (e) => {
+        const btn = e.target.closest(".star-btn");
+        if (!btn) return;
+        state.selectedReviewStar = Number(btn.dataset.star) || 5;
+        updateStarPickerVisual();
+      });
+
+      els.reviewStarPicker.addEventListener("mouseover", (e) => {
+        const btn = e.target.closest(".star-btn");
+        if (btn) updateStarPickerVisual(Number(btn.dataset.star));
+      });
+
+      els.reviewStarPicker.addEventListener("mouseleave", () => {
+        updateStarPickerVisual(0);
+      });
+    }
+
+    if (els.reviewStarFilters) {
+      els.reviewStarFilters.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-star-filter]");
+        if (!chip) return;
+        state.reviewStarFilter = chip.dataset.starFilter;
+        els.reviewStarFilters.querySelectorAll(".filter-chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        renderBookReviews();
+      });
+    }
+
+    if (els.bookReviewsList) {
+      els.bookReviewsList.addEventListener("click", (e) => {
+        const refBtn = e.target.closest("[data-inspect-book]");
+        if (refBtn) {
+          openBookModal(refBtn.dataset.inspectBook);
+        }
+      });
+    }
+
+    if (els.bookReviewForm) {
+      els.bookReviewForm.addEventListener("submit", handleBookReviewSubmit);
+    }
+
+    if (els.feedbackTopicFilters) {
+      els.feedbackTopicFilters.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-topic-filter]");
+        if (!chip) return;
+        state.feedbackTopicFilter = chip.dataset.topicFilter;
+        els.feedbackTopicFilters.querySelectorAll(".filter-chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        renderWebsiteFeedback();
+      });
+    }
+
+    if (els.websiteFeedbackList) {
+      els.websiteFeedbackList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-helpful-id]");
+        if (!btn) return;
+        const fbId = btn.dataset.helpfulId;
+        const fb = state.siteFeedback.find((item) => item.id === fbId);
+        if (!fb) return;
+
+        const idx = state.helpfulVotes.indexOf(fbId);
+        if (idx === -1) {
+          state.helpfulVotes.push(fbId);
+          fb.helpful += 1;
+        } else {
+          state.helpfulVotes.splice(idx, 1);
+          fb.helpful = Math.max(0, fb.helpful - 1);
+        }
+
+        saveStoredData(HELPFUL_VOTES_KEY, state.helpfulVotes);
+        saveStoredData(SITE_FEEDBACK_KEY, state.siteFeedback);
+        renderWebsiteFeedback();
+      });
+    }
+
+    if (els.websiteFeedbackForm) {
+      els.websiteFeedbackForm.addEventListener("submit", handleWebsiteFeedbackSubmit);
+    }
   }
 
   function dismissPromoNotification() {
@@ -1641,8 +2248,13 @@
 
   function init() {
     updateCategoryCounts();
+    populateReviewBookOptions();
+    updateStarPickerVisual();
+    renderSpecialSection();
     renderCatalog();
     renderCartUI();
+    renderBookReviews();
+    renderWebsiteFeedback();
     bindShowcaseImages();
     bindEvents();
     initPromoNotification();
