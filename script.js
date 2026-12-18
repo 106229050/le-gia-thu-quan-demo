@@ -9,6 +9,7 @@
   const BOOK_REVIEWS_KEY = "le_gia_thu_quan_book_reviews_v1";
   const SITE_FEEDBACK_KEY = "le_gia_thu_quan_site_feedback_v1";
   const HELPFUL_VOTES_KEY = "le_gia_thu_quan_helpful_v1";
+  const FIRST_FEEDBACK_VOUCHER_KEY = "le_gia_thu_quan_feedback_voucher_v1";
   const FREE_SHIPPING_THRESHOLD = 300000;
   const STANDARD_SHIPPING_FEE = 30000;
 
@@ -131,6 +132,11 @@
     LEGIA10: {
       code: "LEGIA10",
       description: "Giảm 10% cho lần mua đầu tiên",
+      calcDiscount: (subtotal) => Math.round(subtotal * 0.1)
+    },
+    FEEDBACK10: {
+      code: "FEEDBACK10",
+      description: "Voucher 10% tri ân lần đầu viết feedback",
       calcDiscount: (subtotal) => Math.round(subtotal * 0.1)
     },
     SACH20: {
@@ -1000,14 +1006,54 @@
     return BOOKS.find((book) => book.id === bookId) || null;
   }
 
-  function showToast(message) {
+  function showToast(message, variant = "") {
     const toast = document.createElement("div");
-    toast.className = "toast";
+    toast.className = variant ? `toast toast-${variant}` : "toast";
     toast.textContent = message;
     els.toastContainer.appendChild(toast);
     setTimeout(() => {
       toast.remove();
-    }, 2600);
+    }, variant === "voucher" ? 4500 : 2800);
+  }
+
+  function claimFirstFeedbackVoucher() {
+    let alreadyAwarded = false;
+    try {
+      alreadyAwarded = localStorage.getItem(FIRST_FEEDBACK_VOUCHER_KEY) === "1";
+      if (!alreadyAwarded) {
+        localStorage.setItem(FIRST_FEEDBACK_VOUCHER_KEY, "1");
+      }
+    } catch {
+      alreadyAwarded = false;
+    }
+    return !alreadyAwarded;
+  }
+
+  function applyPromoCodeByKey(codeKey) {
+    const promo = PROMO_CODES[codeKey];
+    if (!promo) return;
+    state.appliedPromo = promo;
+    if (els.promoInput) els.promoInput.value = promo.code;
+    if (els.promoFeedback) {
+      els.promoFeedback.textContent = `Đã áp dụng ${promo.code}: ${promo.description}`;
+      els.promoFeedback.className = "promo-feedback ok";
+    }
+    renderCartUI();
+    showToast(`Đã áp dụng voucher giảm 10% (${promo.code}) vào giỏ hàng!`, "voucher");
+  }
+
+  function syncStarPickerVisual(pickerEl, labelEl, selectedStar, hoverStar = 0) {
+    if (!pickerEl) return;
+    const activeVal = hoverStar || selectedStar;
+    pickerEl.querySelectorAll(".star-btn").forEach((btn) => {
+      const val = Number(btn.dataset.star);
+      btn.classList.toggle("active", val <= selectedStar);
+      btn.classList.toggle("hovered", hoverStar > 0 && val <= hoverStar);
+      btn.setAttribute("aria-checked", val === selectedStar ? "true" : "false");
+    });
+    if (labelEl) {
+      labelEl.textContent = STAR_LABELS[activeVal] || STAR_LABELS[5];
+    }
   }
 
   /* ---------- Tính toán giỏ hàng & tổng tiền ---------- */
@@ -1379,6 +1425,26 @@
     els.cartBackdrop.hidden = true;
   }
 
+  function buildModalReviewsHtml(reviews) {
+    if (reviews.length === 0) {
+      return `<p class="catalog-subtitle">Chưa có đánh giá nào cho cuốn sách này. Hãy là người đầu tiên nhận xét!</p>`;
+    }
+    return reviews
+      .slice(0, 5)
+      .map(
+        (rev) => `
+          <div class="modal-review-item">
+            <div class="modal-review-item-top">
+              <strong>${escapeHtml(rev.author)}</strong>
+              <span class="book-rating-stars">${renderStarsText(rev.rating)} (${rev.rating}/5)</span>
+            </div>
+            <p>${escapeHtml(rev.comment)}</p>
+          </div>
+        `
+      )
+      .join("");
+  }
+
   function openBookModal(bookId) {
     const book = getBookById(bookId);
     if (!book) return;
@@ -1386,23 +1452,7 @@
     const genreLabel = CATEGORY_META[book.category].chip;
     const stats = getBookRatingStats(book.id);
     let modalQty = 1;
-
-    const modalReviewsHtml = stats.reviews.length > 0
-      ? stats.reviews
-          .slice(0, 3)
-          .map(
-            (rev) => `
-              <div class="modal-review-item">
-                <div class="modal-review-item-top">
-                  <strong>${escapeHtml(rev.author)}</strong>
-                  <span class="book-rating-stars">${renderStarsText(rev.rating)} (${rev.rating}/5)</span>
-                </div>
-                <p>${escapeHtml(rev.comment)}</p>
-              </div>
-            `
-          )
-          .join("")
-      : `<p class="catalog-subtitle">Chưa có đánh giá nào cho cuốn sách này. Hãy là người đầu tiên nhận xét!</p>`;
+    let modalStar = 5;
 
     els.bookModalContent.innerHTML = `
       <div class="book-modal-grid">
@@ -1411,15 +1461,17 @@
           <span class="eyebrow">${escapeHtml(genreLabel)}</span>
           <h2 id="modal-book-title" class="section-title">${escapeHtml(book.title)}</h2>
           <p class="book-author">Tác giả: <strong>${escapeHtml(book.author)}</strong></p>
-          ${
-            stats.count > 0
-              ? `<div class="book-rating-row">
-                   <span class="book-rating-stars">${renderStarsText(Number(stats.avg))}</span>
-                   <span class="book-rating-score">${stats.avg}/5</span>
-                   <span class="book-rating-count">(${stats.count} đánh giá)</span>
-                 </div>`
-              : ""
-          }
+          <div id="modal-rating-summary">
+            ${
+              stats.count > 0
+                ? `<div class="book-rating-row">
+                     <span class="book-rating-stars">${renderStarsText(Number(stats.avg))}</span>
+                     <span class="book-rating-score">${stats.avg}/5</span>
+                     <span class="book-rating-count">(${stats.count} đánh giá)</span>
+                   </div>`
+                : ""
+            }
+          </div>
           <p>${escapeHtml(book.description)}</p>
           <div class="modal-meta-list">
             <div><span>Nhà xuất bản</span><strong>${escapeHtml(book.publisher)}</strong></div>
@@ -1442,11 +1494,55 @@
       <div class="modal-reviews-block">
         <div class="modal-reviews-head">
           <h4>Đánh giá từ độc giả</h4>
-          <button type="button" class="btn btn-outline btn-sm" id="modal-write-review-btn">
+          <button type="button" class="btn btn-outline btn-sm" id="modal-write-review-btn" aria-expanded="false">
             Viết đánh giá 1–5 sao
           </button>
         </div>
-        ${modalReviewsHtml}
+
+        <div class="modal-review-panel" id="modal-review-panel" hidden>
+          <div class="modal-review-panel-head">
+            <strong>Viết đánh giá cho "${escapeHtml(book.title)}"</strong>
+            <button type="button" class="text-btn" id="modal-review-cancel">Đóng</button>
+          </div>
+
+          <form id="modal-review-form" novalidate>
+            <div class="modal-star-box">
+              <span class="modal-star-box-label">Chọn số sao đánh giá (từ 1 đến 5 sao) <span class="req">*</span></span>
+              <div class="star-picker-wrap">
+                <div class="star-picker" id="modal-star-picker" role="radiogroup" aria-label="Chấm điểm sách từ 1 đến 5 sao">
+                  <button type="button" class="star-btn active" data-star="1" aria-label="1 sao">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="2" aria-label="2 sao">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="3" aria-label="3 sao">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="4" aria-label="4 sao">&#9733;</button>
+                  <button type="button" class="star-btn active" data-star="5" aria-label="5 sao">&#9733;</button>
+                </div>
+                <span class="star-label-text" id="modal-star-label">5/5 — Xuất sắc</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-review-author">Tên của bạn <span class="req">*</span></label>
+              <input type="text" id="modal-review-author" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-review-comment">Nhận xét về cuốn sách <span class="req">*</span></label>
+              <textarea id="modal-review-comment" rows="3" placeholder="Chia sẻ cảm nhận của bạn sau khi đọc cuốn sách này..." required></textarea>
+            </div>
+
+            <p class="form-alert" id="modal-review-alert" role="alert" hidden></p>
+
+            <div class="modal-review-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Gửi đánh giá</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-review-feedback-stack" id="modal-review-feedback-stack" hidden></div>
+
+        <div id="modal-reviews-list">
+          ${buildModalReviewsHtml(stats.reviews)}
+        </div>
       </div>
     `;
 
@@ -1465,13 +1561,143 @@
       addToCart(book.id, modalQty);
       closeBookModal();
     });
-    document.getElementById("modal-write-review-btn").addEventListener("click", () => {
-      closeBookModal();
-      if (els.reviewBookSelect) {
-        els.reviewBookSelect.value = book.id;
+
+    const writeBtn = document.getElementById("modal-write-review-btn");
+    const reviewPanel = document.getElementById("modal-review-panel");
+    const cancelBtn = document.getElementById("modal-review-cancel");
+    const modalStarPicker = document.getElementById("modal-star-picker");
+    const modalStarLabel = document.getElementById("modal-star-label");
+    const modalReviewForm = document.getElementById("modal-review-form");
+    const modalReviewAuthor = document.getElementById("modal-review-author");
+    const modalReviewComment = document.getElementById("modal-review-comment");
+    const modalReviewAlert = document.getElementById("modal-review-alert");
+    const feedbackStack = document.getElementById("modal-review-feedback-stack");
+    const reviewsListEl = document.getElementById("modal-reviews-list");
+    const ratingSummaryEl = document.getElementById("modal-rating-summary");
+
+    syncStarPickerVisual(modalStarPicker, modalStarLabel, modalStar);
+
+    writeBtn.addEventListener("click", () => {
+      const willOpen = reviewPanel.hidden;
+      reviewPanel.hidden = !willOpen;
+      writeBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen) {
+        feedbackStack.hidden = true;
+        modalReviewAlert.hidden = true;
+        reviewPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        setTimeout(() => modalReviewAuthor.focus(), 180);
       }
-      document.getElementById("book-reviews-section").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => els.reviewAuthor && els.reviewAuthor.focus(), 350);
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      reviewPanel.hidden = true;
+      writeBtn.setAttribute("aria-expanded", "false");
+    });
+
+    modalStarPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest(".star-btn");
+      if (!btn) return;
+      modalStar = Number(btn.dataset.star) || 5;
+      syncStarPickerVisual(modalStarPicker, modalStarLabel, modalStar);
+    });
+
+    modalStarPicker.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest(".star-btn");
+      if (btn) syncStarPickerVisual(modalStarPicker, modalStarLabel, modalStar, Number(btn.dataset.star));
+    });
+
+    modalStarPicker.addEventListener("mouseleave", () => {
+      syncStarPickerVisual(modalStarPicker, modalStarLabel, modalStar, 0);
+    });
+
+    modalReviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      modalReviewAlert.hidden = true;
+
+      const author = modalReviewAuthor.value.trim();
+      const comment = modalReviewComment.value.trim();
+
+      if (author.length < 2 || comment.length < 5) {
+        modalReviewAlert.textContent = "Vui lòng nhập tên (từ 2 ký tự) và nhận xét tối thiểu 5 ký tự.";
+        modalReviewAlert.hidden = false;
+        return;
+      }
+
+      const newReview = {
+        id: "rev-" + Date.now(),
+        bookId: book.id,
+        author,
+        rating: modalStar,
+        comment,
+        date: formatTodayDate()
+      };
+
+      state.bookReviews.unshift(newReview);
+      saveStoredData(BOOK_REVIEWS_KEY, state.bookReviews);
+
+      const updatedStats = getBookRatingStats(book.id);
+      reviewsListEl.innerHTML = buildModalReviewsHtml(updatedStats.reviews);
+      ratingSummaryEl.innerHTML = `
+        <div class="book-rating-row">
+          <span class="book-rating-stars">${renderStarsText(Number(updatedStats.avg))}</span>
+          <span class="book-rating-score">${updatedStats.avg}/5</span>
+          <span class="book-rating-count">(${updatedStats.count} đánh giá)</span>
+        </div>
+      `;
+
+      modalReviewForm.reset();
+      modalStar = 5;
+      syncStarPickerVisual(modalStarPicker, modalStarLabel, modalStar);
+      reviewPanel.hidden = true;
+      writeBtn.setAttribute("aria-expanded", "false");
+
+      const awardedVoucher = claimFirstFeedbackVoucher();
+      feedbackStack.innerHTML = `
+        <div class="modal-thankyou-banner" role="status">
+          <span class="modal-thankyou-icon" aria-hidden="true">&#10003;</span>
+          <div>
+            <strong>Xin cảm ơn ${escapeHtml(author)}!</strong>
+            <p>Đánh giá ${newReview.rating}/5 sao của bạn cho cuốn "${escapeHtml(book.title)}" đã được đăng thành công.</p>
+          </div>
+        </div>
+        ${
+          awardedVoucher
+            ? `<div class="voucher-gift-card" role="status">
+                 <div class="voucher-gift-info">
+                   <span class="voucher-gift-emoji" aria-hidden="true">&#127873;</span>
+                   <div>
+                     <strong>Tặng bạn voucher giảm 10% cho lần đầu viết feedback!</strong>
+                     <p>Dùng mã <span class="voucher-code-badge">FEEDBACK10</span> khi thanh toán để giảm ngay 10% đơn sách.</p>
+                   </div>
+                 </div>
+                 <button type="button" class="btn btn-primary btn-sm" id="modal-apply-voucher-btn">Áp dụng voucher 10%</button>
+               </div>`
+            : ""
+        }
+      `;
+      feedbackStack.hidden = false;
+
+      if (awardedVoucher) {
+        const applyVoucherBtn = document.getElementById("modal-apply-voucher-btn");
+        if (applyVoucherBtn) {
+          applyVoucherBtn.addEventListener("click", () => {
+            applyPromoCodeByKey("FEEDBACK10");
+            applyVoucherBtn.textContent = "Đã áp dụng FEEDBACK10";
+            applyVoucherBtn.disabled = true;
+          });
+        }
+      }
+
+      renderBookReviews();
+      renderSpecialSection();
+      renderCatalog();
+
+      showToast(`Xin cảm ơn ${author} đã đánh giá ${newReview.rating}/5 sao!`);
+      if (awardedVoucher) {
+        setTimeout(() => {
+          showToast("Quà tặng: Tặng bạn voucher giảm 10% (Mã: FEEDBACK10) cho lần đầu viết feedback!", "voucher");
+        }, 350);
+      }
     });
 
     bindCoverImages(els.bookModalContent);
@@ -1875,16 +2101,7 @@
   }
 
   function updateStarPickerVisual(hoverStar = 0) {
-    if (!els.reviewStarPicker) return;
-    const activeVal = hoverStar || state.selectedReviewStar;
-    els.reviewStarPicker.querySelectorAll(".star-btn").forEach((btn) => {
-      const val = Number(btn.dataset.star);
-      btn.classList.toggle("active", val <= state.selectedReviewStar);
-      btn.classList.toggle("hovered", hoverStar > 0 && val <= hoverStar);
-    });
-    if (els.reviewStarLabel) {
-      els.reviewStarLabel.textContent = STAR_LABELS[activeVal] || STAR_LABELS[5];
-    }
+    syncStarPickerVisual(els.reviewStarPicker, els.reviewStarLabel, state.selectedReviewStar, hoverStar);
   }
 
   function renderBookReviews() {
@@ -2052,7 +2269,14 @@
     renderBookReviews();
     renderSpecialSection();
     renderCatalog();
-    showToast(`Cảm ơn ${author} đã đánh giá ${rating} sao cho sách!`);
+
+    const awardedVoucher = claimFirstFeedbackVoucher();
+    showToast(`Xin cảm ơn ${author} đã đánh giá ${rating}/5 sao cho sách!`);
+    if (awardedVoucher) {
+      setTimeout(() => {
+        showToast("Quà tặng: Tặng bạn voucher giảm 10% (Mã: FEEDBACK10) cho lần đầu viết feedback!", "voucher");
+      }, 350);
+    }
   }
 
   function handleWebsiteFeedbackSubmit(e) {
@@ -2105,7 +2329,14 @@
     }
 
     renderWebsiteFeedback();
-    showToast("Cảm ơn bạn đã gửi góp ý xây dựng Lê Gia Thư Quán!");
+
+    const awardedVoucher = claimFirstFeedbackVoucher();
+    showToast("Xin cảm ơn bạn đã gửi góp ý xây dựng Lê Gia Thư Quán!");
+    if (awardedVoucher) {
+      setTimeout(() => {
+        showToast("Quà tặng: Tặng bạn voucher giảm 10% (Mã: FEEDBACK10) cho lần đầu viết feedback!", "voucher");
+      }, 350);
+    }
   }
 
   function bindCommunityEvents() {

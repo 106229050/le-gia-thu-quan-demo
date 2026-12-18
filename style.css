@@ -1609,6 +1609,145 @@ button {
   color: var(--text-secondary);
 }
 
+.modal-review-panel {
+  margin: 14px 0 18px;
+  padding: 18px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  animation: toast-in 0.22s ease forwards;
+}
+
+.modal-review-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-review-panel-head strong {
+  font-size: 14.5px;
+  color: var(--text-primary);
+}
+
+.modal-star-box {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.modal-star-box-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.modal-review-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-review-feedback-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 18px;
+  animation: toast-in 0.22s ease forwards;
+}
+
+.modal-thankyou-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.modal-thankyou-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: #15803d;
+  color: #ffffff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.modal-thankyou-banner strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.modal-thankyou-banner p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.voucher-gift-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f59e0b;
+  border-left: 5px solid var(--accent-warm);
+  color: #78350f;
+}
+
+.voucher-gift-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.voucher-gift-emoji {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.voucher-gift-info strong {
+  display: block;
+  font-size: 14.5px;
+  color: #92400e;
+  margin-bottom: 2px;
+}
+
+.voucher-gift-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #78350f;
+}
+
+.voucher-code-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  border: 1px dashed #d97706;
+  color: #92400e;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Community Sections: Đánh giá sách & Góp ý web ---------- */
 .community-section {
   padding: 64px 0 74px;
@@ -2147,6 +2286,14 @@ button {
   font-weight: 500;
   box-shadow: var(--shadow-md);
   animation: toast-in 0.2s ease forwards;
+  max-width: 380px;
+}
+
+.toast.toast-voucher {
+  background: linear-gradient(135deg, #92400e, #78350f);
+  border: 1px solid #fbbf24;
+  color: #fffbeb;
+  font-weight: 600;
 }
 
 @keyframes toast-in {
